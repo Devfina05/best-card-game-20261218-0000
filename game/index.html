@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duels — a card game of the Ashen Court</title>
+<meta name="description" content="Emberfall Duels: an original, offline card battler. Spend embers, summon wardens and drakes, outwit Malach the Ashen Herald.">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<canvas id="embers" aria-hidden="true"></canvas>
+
+<main id="table" aria-label="Emberfall Duels card table">
+  <!-- Opponent row -->
+  <section id="foe-row" class="hero-row foe">
+    <div class="hero-portrait" id="foe-portrait" title="Malach, the Ashen Herald">
+      <span class="hero-face">♞</span>
+      <span class="hero-hp" id="foe-hp">26</span>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-name">Malach <span class="hero-title">the Ashen Herald</span></div>
+      <div class="hero-sub" id="foe-sub">Deck 15 · Hand 5</div>
+      <div class="hpbar"><div class="hpfill foe-fill" id="foe-hpfill"></div></div>
+    </div>
+    <div id="foe-hand" class="foe-hand" aria-label="Opponent hand (face down)"></div>
+    <div class="deck-pile" id="foe-deck" title="Malach's deck"><span class="deck-count" id="foe-deck-count">15</span></div>
+  </section>
+
+  <!-- Board -->
+  <section id="board" aria-label="Battlefield">
+    <div id="foe-board" class="board-row foe-board"></div>
+    <div id="midline">
+      <span id="turn-banner">Your turn</span>
+      <span id="mid-ornament">◆ ✦ ◆</span>
+      <span id="round-label">Round 1</span>
+    </div>
+    <div id="my-board" class="board-row my-board"></div>
+  </section>
+
+  <!-- Player row -->
+  <section id="my-row" class="hero-row mine">
+    <div class="hero-portrait mine" id="my-portrait" title="Wren, Ember Warden (you)">
+      <span class="hero-face">♜</span>
+      <span class="hero-hp" id="my-hp">26</span>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-name">Wren <span class="hero-title">Ember Warden · you</span></div>
+      <div class="hero-sub" id="my-sub">Deck 15 · Hand 5</div>
+      <div class="hpbar"><div class="hpfill my-fill" id="my-hpfill"></div></div>
+    </div>
+    <div id="ember-tray" aria-label="Your embers">
+      <div id="embers-pips"></div>
+      <div id="ember-label">1 / 1 embers</div>
+    </div>
+    <div class="deck-pile mine" id="my-deck" title="Your deck"><span class="deck-count" id="my-deck-count">15</span></div>
+    <div id="controls">
+      <button id="end-turn" type="button">End Turn ⏎</button>
+      <button id="help-btn" type="button" title="How to play (H)">? Help</button>
+      <button id="sound-btn" type="button" title="Toggle sound (M)">♪ On</button>
+    </div>
+  </section>
+
+  <!-- Player hand + log -->
+  <section id="hand-row">
+    <div id="hand" aria-label="Your hand"></div>
+    <aside id="log" aria-label="Battle log" aria-live="polite"></aside>
+  </section>
+
+  <div id="hint" role="status"></div>
+  <div id="floaters" aria-hidden="true"></div>
+</main>
+
+<!-- Title / help / end overlays -->
+<div id="overlay" class="overlay">
+  <div class="panel" id="panel"></div>
+</div>
+
+<p id="sr-status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
